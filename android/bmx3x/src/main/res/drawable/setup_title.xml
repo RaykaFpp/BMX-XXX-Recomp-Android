@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dialog title strip: the mockup's second panel tone, rounded only at the top. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#1B222D" />
+    <corners android:topLeftRadius="18dp" android:topRightRadius="18dp" />
+</shape>

@@ -1,0 +1,480 @@
+# Recompiler input for default.xbe, written by xbe_symbols
+
+[xbe]
+path = "assets/default.xbe"
+title = 0x4143000E
+entry = 0x11C8A4
+xdk = 5028
+out = "generated/game"
+partitions = 32
+code_sections = [".text", "D3DX", "DSOUND", "WMADEC", "XMV", "D3D", "XGRPH", "XPP"]
+# _setjmp3 (LIBCMT): saves ebx/ebp/edi/esi/esp and the return address at jmp_buf+0x14, magic 0x56433230 at +0x20;
+# its longjmp (0x123764) ends "jmp [edx+0x14]". D3DX's libjpeg error manager longjmps out of a failed decode
+# (sub_134B03), so the address after each call is a resume point, not a function of its own.
+setjmp = [0x1237E0]
+
+# Frame-rate independent simulation. Guest 0x1E306 stores the fixed 1/60 s step in 0x27386C,
+# which is read at 0x1E347 and passed to the per-frame update calls. Three inlined copies of
+# this update path share the address, so one hook covers all of them; after = true replaces
+# the constant with the real time since the last D3DDevice_Swap.
+[[hook]]
+at = 0x1E306
+call = "bmx_frame_dt"
+after = true
+
+# A SECOND time base the earlier hooks never reached: the eight gameplay mode handlers advance
+# the absolute millisecond clock at 0x2427DC by the fixed 16.6667 ms constant at 0x1E8D4C every
+# frame, ignoring every dt above. That left speed scaled to frame count (slow at 30, 2-4x fast at
+# 120/240). sub_000AA400 is the single per-frame dispatcher upstream of all eight handlers;
+# bmx_clock_dt rewrites the constant from the same real dt in milliseconds right after its store.
+[[hook]]
+at = 0xAA405
+call = "bmx_clock_dt"
+after = true
+
+# 0x27386C is read at these seven sites (0x1E347 has four inlined copies sharing the guest
+# address). The store hook above is not reached on every guest path, so refresh the value right
+# before each read instead of trusting a stale boot-time 1/60 constant. before is the default.
+[[hook]]
+at = 0x1E347
+call = "bmx_read_dt"
+[[hook]]
+at = 0xCE027
+call = "bmx_read_dt"
+[[hook]]
+at = 0xCE15D
+call = "bmx_read_dt"
+[[hook]]
+at = 0xCE34D
+call = "bmx_read_dt"
+
+# One updater stages 1/60 in [esp+0x14] (0x53AF9) and reads it back at 0x53B01 before pushing it.
+[[hook]]
+at = 0x53AF9
+call = "bmx_local_dt"
+after = true
+
+# The image also pushes the fixed 1/60 s step as an immediate argument at these sites; they never
+# touch 0x27386C, so at 30 fps the game crawled and at 120/240 fps it ran several times too fast.
+# after = true sees the constant at [ctx.esp]; bmx_push_dt replaces it with real elapsed time.
+[[hook]]
+at = 0x1DE99
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1DEA3
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1E5FD
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1E607
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1ECAB
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1ECB5
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1EDB1
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1EDBB
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1F3A4
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1F3AE
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1F767
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1F771
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1F77B
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1F785
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1F78F
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1F799
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1F921
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1FB55
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1FCC6
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x1FCD0
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x359AD
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x35CA1
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x514D2
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x5B6B4
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x5E038
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x5E160
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x69929
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x73C8D
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x852C9
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x852D8
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x852E7
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x852F6
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x85305
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x85318
+call = "bmx_push_dt"
+after = true
+[[hook]]
+at = 0x85358
+call = "bmx_push_dt"
+after = true
+
+# extra entry points
+[functions]
+"0x1CFCF8" = ""  # XPP packet-class handler obj 0x1CFB80 slot+4; guest trap run 1: indirect call to unknown code at 0x1D0273
+"0x1D033C" = ""  # XPP packet-class handler, objs 0x1CFC9C/0x1CFCB4 slot+4 (same fn)
+"0x1D0545" = ""  # XPP packet-class handler, obj 0x1CFCE0 slot+4
+"0x1554C4" = ""  # WMADEC XMediaObject vtable 0x1D7C58 slot 4 (+0x10, after 0x155211); run 37 trapped calling it from 0x11541D when Hardcore Tour started BasketCase.WMA. The only code pointer in .rdata 0x1D7400-0x1D8000 without a recompiled function
+"0x74E40" = ""  # character create/edit: indirect call from 0x9ACEB (bmx_005.log) had no recompiled function
+
+# functions the host replaces or calls by name, 0 where the image has none
+[symbols]
+_CIacos                                              = 0x123550
+_CIasin                                              = 0x12C234
+accept                                               = 0
+bind                                                 = 0
+BinkDoFrame                                          = 0
+BinkGetSummary                                       = 0
+BinkNextFrame                                        = 0
+BinkWait                                             = 0
+CDevice_KickOff                                      = 0
+CDirectSoundStream_AddRef                            = 0x14A2F8
+CDirectSoundStream_Discontinuity                     = 0x14A3F4
+CDirectSoundStream_Flush                             = 0x14A441
+CDirectSoundStream_FlushEx                           = 0x14A5A5
+CDirectSoundStream_GetInfo                           = 0x14A38D
+CDirectSoundStream_GetStatus                         = 0x14A48C
+CDirectSoundStream_Pause                             = 0x14A554
+CDirectSoundStream_Process                           = 0x14A4DD
+CDirectSoundStream_Release                           = 0x14A33F
+CDirectSoundStream_SetFilter                         = 0
+CDirectSoundStream_SetFormat                         = 0x14AD7C
+CDirectSoundStream_SetFrequency                      = 0
+CDirectSoundStream_SetHeadroom                       = 0
+CDirectSoundStream_SetI3DL2Source                    = 0
+CDirectSoundStream_SetMaxDistance                    = 0
+CDirectSoundStream_SetMinDistance                    = 0
+CDirectSoundStream_SetMixBins                        = 0x14A7F2
+CDirectSoundStream_SetMixBinVolumes                  = 0x14A844
+CDirectSoundStream_SetPosition                       = 0
+CDirectSoundStream_SetVelocity                       = 0
+CDirectSoundStream_SetVolume                         = 0x14A7A0
+closesocket                                          = 0
+connect                                              = 0
+crt_acos                                             = 0x12356D
+crt_asin                                             = 0x12C251
+crt_atan                                             = 0
+crt_cos                                              = 0
+crt_log                                              = 0
+crt_log10                                            = 0
+crt_pow                                              = 0x123934
+crt_sin                                              = 0
+crt_sqrt                                             = 0
+crt_tan                                              = 0
+D3D_BlockOnResource                                  = 0
+D3D_BlockOnTime                                      = 0x19BFE0  # prologue identical to sibling 5558 0x24D300: mov esi,[D3D_pDevice]; mov eax,[esi+30h]; mov ecx,[eax]; mov eax,[esi+2Ch](CDevice_Time, proven); same sub/cmp pattern; run 5 faulted reading [device+30h]==NULL inside it
+D3D_InitDefaultState                                 = 0x198490  # opens like sibling 5558 0x24F940 (mov esi,[pDevice]; helper; push <default texture table> 0x1A4C58 ~ sibling's 0x259E80; 10-stage SetTexture loop); HLE logged 'no D3D_InitDefaultState, default states were not applied' at run 5
+D3D_InternalAddRef                                   = 0
+D3D_InternalRelease                                  = 0x197310
+D3D_KickOffAndWaitForIdle                            = 0
+D3D_MakeRequestedSpace                               = 0x19C110  # 2 stack args, retn 8 @0x19C146, reads [D3D_pDevice]+0x30 (fence ring) and +0x17BC (driver object) like the 5558 0x137-byte body; 77 callers - this LTCG build inlines the 0xF-byte D3DDevice_MakeSpace wrapper into every push writer. Run 23 SEGV'd inside it (frame below sub_196D60) at 2.26 s
+D3D_SetFence                                         = 0
+D3DDevice_Begin                                      = 0
+D3DDevice_BeginPush                                  = 0
+D3DDevice_BlockOnFence                               = 0
+D3DDevice_BlockUntilVerticalBlank                    = 0
+D3DDevice_Clear                                      = 0x1995F0  # stdcall (count, rects, flags, color, z, stencil), ret 18h @0x1999AF; the guest Reset tail calls it as (0,0,3,0,1.0,0) (see Reset below); pushes clear rect 0x1D98/0x1D9C then 0x1D8C/0x1D90/0x1D94 + CLEAR_SURFACE, which Walk cannot execute - left to the guest, every per-frame clear was dropped (perf: 0 clears per frame); 21 game calls
+D3DDevice_CopyRects                                  = 0
+D3DDevice_CreatePixelShader                          = 0
+D3DDevice_CreateVertexShader                         = 0x199030
+D3DDevice_DeletePixelShader                          = 0
+D3DDevice_DeleteVertexShader                         = 0
+D3DDevice_DrawIndexedVertices                        = 0x199F40
+D3DDevice_DrawVertices                               = 0x199E60
+D3DDevice_DrawVerticesUP                             = 0x199B40  # stdcall (prim, count, data, stride), ret 10h @0x199CDB; commits the UP vertex format (0x1A2220, reading device+0x37C), pushes begin 0x17FC with [ebp+8] then the vertices inline; 11 game calls (UI quads, 0xB11B1..). Left to the guest it read the shader state the host now owns (Select/LoadVertexShader) and crashed at the first menu frame (run 32)
+D3DDevice_EnableOverlay                              = 0
+D3DDevice_End                                        = 0
+D3DDevice_EndPush                                    = 0
+D3DDevice_FlushVertexCache                           = 0
+D3DDevice_GetBackBuffer2                             = 0
+D3DDevice_GetDepthStencilSurface2                    = 0
+D3DDevice_GetRenderTarget2                           = 0
+D3DDevice_GetVertexShaderFunction                    = 0
+D3DDevice_InsertCallback                             = 0
+D3DDevice_InsertFence                                = 0
+D3DDevice_IsFencePending                             = 0
+D3DDevice_LightEnable                                = 0
+D3DDevice_LoadVertexShader                           = 0x198B50  # 5028 form of sibling 0x24BFC0: handle-1 is the shader object (mov edi,eax; dec edi), pushes SET_TRANSFORM_PROGRAM_LOAD (0x41E9C) with the stack address then the object's prebuilt program chunk; guest SetVertexShader 0x1992A0 calls it with (handle, 0) for programs (0x199321). The UI loads with it at 0xEEF9E, address from its own allocator at [obj+0x390]
+D3DDevice_MakeSpace                                  = 0
+D3DDevice_PersistDisplay                             = 0
+D3DDevice_Release                                    = 0
+D3DDevice_Reset                                      = 0x196190  # skeleton == sibling 5558 0x245F90: wait-for-idle (BlockOnTime(Time,2) ~ KickOff 0x24D610), miniport spin ([dev+0x17C0] table vs 5558 [dev+0x1C28]), mode set via sub_1A08D3 from the caller's descriptor, then SetRenderTarget(sub_19B3F0) + Clear sub_1995F0(0,0,3,0,1.0,0) - the exact guest tail the host HLE (d3d8.cpp:546, comment :559) replicates; run 10 crashed at [miniport+0x3214] inside its unreplaced mode-set chain
+D3DDevice_SelectVertexShader                         = 0x198BE0  # same body as sibling 0x24C090 with the handle in eax: device+0x380 = handle, device+0x37C = handle-1, dirty |= 0x1070; guest SetVertexShader 0x1992A0 tail-calls it (0x199329). The menu UI (0xEEECD, 0xEF038) switches shaders with it alone, so unnamed the host kept the last FVF (0x44) and every textured UI quad sampled texel (0,0): an all-black menu
+D3DDevice_SetFlickerFilter                           = 0
+D3DDevice_SetGammaRamp                               = 0
+D3DDevice_SetIndices                                 = 0
+D3DDevice_SetLight                                   = 0
+D3DDevice_SetMaterial                                = 0
+D3DDevice_SetPalette                                 = 0x196A80
+D3DDevice_SetPixelShader                             = 0x19BB00
+D3DDevice_SetPixelShaderConstant                     = 0
+D3DDevice_SetRenderState_BackFillMode                = 0x19AAC0
+D3DDevice_SetRenderState_CullMode                    = 0x19A2F0
+D3DDevice_SetRenderState_DoNotCullUncompressed       = 0
+D3DDevice_SetRenderState_Dxt1NoiseEnable             = 0x19A690
+D3DDevice_SetRenderState_EdgeAntiAlias               = 0
+D3DDevice_SetRenderState_FillMode                    = 0
+D3DDevice_SetRenderState_FogColor                    = 0x19A290
+D3DDevice_SetRenderState_FrontFace                   = 0
+D3DDevice_SetRenderState_LineWidth                   = 0x19A620
+D3DDevice_SetRenderState_LogicOp                     = 0x19AA60
+D3DDevice_SetRenderState_MultiSampleAntiAlias        = 0
+D3DDevice_SetRenderState_MultiSampleMask             = 0
+D3DDevice_SetRenderState_MultiSampleMode             = 0
+D3DDevice_SetRenderState_MultiSampleRenderTargetMode = 0
+D3DDevice_SetRenderState_NormalizeNormals            = 0
+D3DDevice_SetRenderState_OcclusionCullEnable         = 0
+D3DDevice_SetRenderState_PSTextureModes              = 0
+D3DDevice_SetRenderState_RopZCmpAlwaysRead           = 0
+D3DDevice_SetRenderState_RopZRead                    = 0
+D3DDevice_SetRenderState_SampleAlpha                 = 0
+D3DDevice_SetRenderState_ShadowFunc                  = 0
+D3DDevice_SetRenderState_Simple                      = 0
+D3DDevice_SetRenderState_StencilCullEnable           = 0
+D3DDevice_SetRenderState_StencilEnable               = 0x19A4B0
+D3DDevice_SetRenderState_StencilFail                 = 0x19A540
+D3DDevice_SetRenderState_TextureFactor               = 0
+D3DDevice_SetRenderState_TwoSidedLighting            = 0
+D3DDevice_SetRenderState_VertexBlend                 = 0x19AB60
+D3DDevice_SetRenderState_YuvEnable                   = 0
+D3DDevice_SetRenderState_ZEnable                     = 0
+D3DDevice_SetRenderStateNotInline                    = 0
+D3DDevice_SetRenderTarget                            = 0x19B3F0  # proven in sdk/xdk/5028/layout.toml: stores target [edi+15B4h] @0x19B696, depth [edi+15B8h] @0x19B6BE, releases old at 0x19B66A/0x19B68E; run 6 faulted in its subtree (constant-upload helper 0x199180 dereferencing the null vertex-shader ptr at device+0x37C that only guest driver init would have installed)
+D3DDevice_SetScissors                                = 0
+D3DDevice_SetScreenSpaceOffset                       = 0x197190
+D3DDevice_SetShaderConstantMode                      = 0x198C70
+D3DDevice_SetSoftDisplayFilter                       = 0
+D3DDevice_SetStreamSource                            = 0x1989B0
+D3DDevice_SetTexture                                 = 0x1968C0
+D3DDevice_SetTextureStageStateNotInline              = 0
+D3DDevice_SetTextureState_BorderColor                = 0
+D3DDevice_SetTextureState_BumpEnv                    = 0
+D3DDevice_SetTextureState_ColorKeyColor              = 0
+D3DDevice_SetTextureState_TexCoordIndex              = 0x19AC10
+D3DDevice_SetTile                                    = 0
+D3DDevice_SetTransform                               = 0
+D3DDevice_SetVertexShader                            = 0x1992A0
+D3DDevice_SetVertexShaderConstant1                   = 0x199400
+D3DDevice_SetVertexShaderConstant1Fast               = 0
+D3DDevice_SetVertexShaderConstant4                   = 0x199460
+D3DDevice_SetVertexShaderConstantNotInlineFast       = 0x199510
+D3DDevice_SetViewport                                = 0
+D3DDevice_Swap                                       = 0x1983B0
+D3DDevice_SwitchTexture                              = 0
+D3DResource_BlockUntilNotBusy                        = 0
+D3DResource_IsBusy                                   = 0
+Direct3D_CreateDevice                                = 0x199A00  # proven by layout.toml: publishes device ptr at 0x199A43 (mov dword_1A8578, offset dword_1A6540), failure path rep stosd 0x80C dwords = CDevice 0x2030; run 3 SEGV'd inside its guest driver-init subtree (sub_19F25E called with esi=0x1A7D00 = device+0x17C0 miniport; caller frame 0x19F100 does out 80C0h VGA port writes) - the exact 5233 precedent where naming it fixes the boot
+DirectSoundCreate                                    = 0x14B73D
+DirectSoundCreateBuffer                              = 0
+DirectSoundCreateStream                              = 0x14B784  # body identical to sibling CreateBuffer/CreateStream pair (37 insns), told apart by its inner callee 0x14B27D == sibling CreateStream's 0x290D63 (full body); CreateBuffer is not linked in this image. 0x14B7DB (named in run 25) is a pool-allocator wrapper - that misname crashed run 25
+DirectSoundDoWork                                    = 0x14AA45
+DirectSoundUseFullHRTF                               = 0
+DirectSoundUseLightHRTF                              = 0
+getsockname                                          = 0
+getsockopt                                           = 0
+IDirectSound_CommitDeferredSettings                  = 0
+IDirectSound_CommitEffectData                        = 0
+IDirectSound_CreateSoundBuffer                       = 0x14B573
+IDirectSound_DownloadEffectsImage                    = 0x14A896
+IDirectSound_EnableHeadphones                        = 0
+IDirectSound_GetEffectData                           = 0
+IDirectSound_GetOutputLevels                         = 0
+IDirectSound_GetSpeakerConfig                        = 0
+IDirectSound_Release                                 = 0x149B80
+IDirectSound_SetDistanceFactor                       = 0
+IDirectSound_SetDopplerFactor                        = 0
+IDirectSound_SetEffectData                           = 0
+IDirectSound_SetI3DL2Listener                        = 0
+IDirectSound_SetMixBinHeadroom                       = 0
+IDirectSound_SetOrientation                          = 0
+IDirectSound_SetPosition                             = 0
+IDirectSound_SetRolloffFactor                        = 0
+IDirectSound_SetVelocity                             = 0
+IDirectSound_SynchPlayback                           = 0x14A8D9
+IDirectSoundBuffer_GetCurrentPosition                = 0
+IDirectSoundBuffer_GetStatus                         = 0x14A9E1
+IDirectSoundBuffer_Lock                              = 0
+IDirectSoundBuffer_Pause                             = 0
+IDirectSoundBuffer_Play                              = 0x14A961
+IDirectSoundBuffer_PlayEx                            = 0
+IDirectSoundBuffer_Release                           = 0x149B96
+IDirectSoundBuffer_SetAllParameters                  = 0
+IDirectSoundBuffer_SetBufferData                     = 0x14B25D
+IDirectSoundBuffer_SetCurrentPosition                = 0x14A9FD
+IDirectSoundBuffer_SetFilter                         = 0x14A90D
+IDirectSoundBuffer_SetFormat                         = 0
+IDirectSoundBuffer_SetFrequency                      = 0x14ADCE
+IDirectSoundBuffer_SetHeadroom                       = 0
+IDirectSoundBuffer_SetI3DL2Source                    = 0
+IDirectSoundBuffer_SetLoopRegion                     = 0x14A9C1
+IDirectSoundBuffer_SetMaxDistance                    = 0
+IDirectSoundBuffer_SetMinDistance                    = 0
+IDirectSoundBuffer_SetMixBins                        = 0x14A929
+IDirectSoundBuffer_SetMixBinVolumes                  = 0x14A945
+IDirectSoundBuffer_SetOutputBuffer                   = 0
+IDirectSoundBuffer_SetPlayRegion                     = 0
+IDirectSoundBuffer_SetPosition                       = 0
+IDirectSoundBuffer_SetRolloffCurve                   = 0
+IDirectSoundBuffer_SetVelocity                       = 0
+IDirectSoundBuffer_SetVolume                         = 0x14A8F1
+IDirectSoundBuffer_Stop                              = 0x14A985
+IDirectSoundBuffer_StopEx                            = 0x14A99D
+IDirectSoundBuffer_Unlock                            = 0
+IDirectSoundStream_SetEG                             = 0
+ioctlsocket                                          = 0
+listen                                               = 0
+Lock2DSurface                                        = 0
+recv                                                 = 0
+recvfrom                                             = 0
+select                                               = 0
+send                                                 = 0
+sendto                                               = 0
+setsockopt                                           = 0
+shutdown                                             = 0
+socket                                               = 0
+WSACancelOverlappedIO                                = 0
+WSAGetLastError                                      = 0
+WSAGetOverlappedResult                               = 0
+WSARecv                                              = 0
+WSARecvFrom                                          = 0
+WSASend                                              = 0
+WSASendTo                                            = 0
+WSAStartup                                           = 0
+XAudioDownloadEffectsImage                           = 0
+XInitDevices                                         = 0x1D0235  # shape == sibling 5558 XInitDevices 0x2DA1B3 (found-crt-xapi.toml evidence): alloc+init struct via helper (sub_1D36DD ~ 0x2DCADF), iterate the 4-slot handler table 0x1CFB54..0x1CFB64 calling [obj+4] (sibling 0x2D9CF4..0x2D9D04), teardown trio incl. two byte args; retn 8 = reference ret. Run 2 trapped in its USB-handler chain (HalGetInterruptVector/0xFED00000) proving this body ran unreplaced
+XInputClose                                          = 0x1D0E3E
+XInputGetState                                       = 0x1D1028
+XInputOpen                                           = 0x1D0DE8
+XInputSetState                                       = 0x1D1094
+XLaunchNewImageA                                     = 0x120EA2
+XMountUtilityDrive                                   = 0x121465
+XNetCreateKey                                        = 0
+XNetDnsLookup                                        = 0
+XNetDnsRelease                                       = 0
+XNetGetEthernetLinkStatus                            = 0
+XNetGetTitleXnAddr                                   = 0
+XNetInAddrToXnAddr                                   = 0
+XNetRandom                                           = 0
+XNetRegisterKey                                      = 0
+XNetStartup                                          = 0
+XNetUnregisterKey                                    = 0
+XNetXnAddrToInAddr                                   = 0
+XOnlineCleanup                                       = 0
+XOnlineStartup                                       = 0
+
+[data]
+D3D_DeferredTextureState    = 0x1A6338  # SetTextureState sub_19AE46 shl ecx,5 / dword_1A6338[ecx*4]; proven docs/render-states-5028.md + layout.toml
+D3D_Device                  = 0x1A6540  # static CDevice: CreateDevice 0x199A43 mov dword_1A8578, offset dword_1A6540; size 0x2030 proven
+D3D_DirtyFlags              = 0x1A8580  # SetTexture 0x19694E or eax,4800h into dword_1A8580
+D3D_FvfShader              = 0x1A5E28  # the static default FVF vertex-shader object: guest device init 0x19DC13 does mov dword ptr [eax+37Ch], 0x1a5e28 (layout.toml CDevice_VertexShader proof); host SetupPresentation seeds device+0x37C from this so guest state-apply sub_197890 (R32([dev+0x37C]+4) at recomp 0x831c5b) stops faulting on the zeroed field - gdb watchpoint proved nothing writes it after the HLE memset
+D3D_IndexData               = 0
+D3D_pDevice                 = 0x1A8578  # the device pointer slot every accessor loads (0x1968C9, 0x196B2D, 0x1983B6)
+D3D_RenderState             = 0x1A8588  # 166-dword state array, all 30 setters store base+rs*4 (docs/render-states-5028.md)
+D3D_SimpleRenderStateEncode = 0x1E8AD0  # title token table the runtime reads at run time (d3d8.cpp:832)
+D3D_Streams                 = 0x1A5F40  # SetStreamSource 0x1989CA indexes dword_1A5F40[stream*12 + 0/8]
+DSound_StreamVtable         = 0x1D7C18  # stream constructor 0x14B18E (identical to sibling 0x29048D) stores it at [stream+0] (0x14B1A7); slots 0-6 = CDirectSoundStream AddRef..Flush
+DSound_StreamVtable2        = 0x1D7C0C  # same constructor stores it at [stream+4] (0x14B1A0); the 0x1D7D20/0x1D7D14 pair named earlier belongs to another XMediaObject class
+XPP_GamepadType             = 0x1CFBF0  # the type pointer every XInputOpen call site pushes (0x11082B/0x110994/0x110A2D push offset dword_1CFBF0; the "Controller found/lost" manager reads XInputGetState/SetState on its handles); the other record 0x1CFB70 is capability-queried only (sub_1D0D19 at 0x11089E/0x1108B2), left unnamed as its identity is unproven
+XPP_MemoryUnitType          = 0
+
+
+# argument locations in API order for functions a link time code generated library compiled with another
+# convention: a register (eax ebx ecx edx esi edi ebp) or "stack" for the next stack slot, which the callee pops
+[abi]
+D3DDevice_Reset = ["edi"]  # the decompile of 0x196190 is __usercall a1@<edi>: the present-params pointer arrives in edi, no stack args (retn 0 at 0x196241); run 11's HLE read a[0] as pp and printed garbage (w=0x1DCCB0=the pointer itself), then the host renderer died on the bogus 1.9M-wide target
+Direct3D_CreateDevice = ["stack", "stack", "stack", "eax", "stack", "ecx"]  # body 0x199A00: edi=ecx is the out-device ptr (success path mov [edi],offset dword_1A6540 @0x199AA0), eax&0x10 OR'd into device flags @0x199A35 = BehaviorFlags, [ebp+0x14] (4th stack slot) passed with the device to sub_19D0F0 = pPresentationParameters; retn 10h = the 4 stack slots. Game caller 0x95DB4 pushes (0,1,0,&params), ecx=0x25C27C, eax=0x40
+D3DDevice_DrawVertices = ["eax", "stack", "stack"]  # reads eax (mov edi,eax @0x199E71), retn 8 @0x199F2E pops the two stack slots; scanner-cautioned, proven in our bytes 2026-10-21
+D3DDevice_SetPixelShader = ["eax"]  # test eax,eax @0x19BB01, ends ret @0x19BCEA (pops 0)
+D3DDevice_SetShaderConstantMode = ["eax"]  # test al,0x10 @0x198C70, ends ret @0x198D88 (pops 0)
+D3D_InternalRelease = ["esi"]  # mov eax,[esi] @0x197310, ends ret @0x197368 (pops 0)
+D3DDevice_LoadVertexShader = ["eax", "stack"]  # handle in eax (mov edi,eax @0x198B5A), address [esp+0x14] after 4 pushes, ret 4 @0x198BCF
+D3DDevice_SelectVertexShader = ["eax", "stack"]  # handle in eax (test eax,eax @0x198BE0), address [esp+0x8] after push ebx, ret 4 @0x198C6B

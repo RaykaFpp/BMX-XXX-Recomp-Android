@@ -1,0 +1,54 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "BMX XXX",
+  "wikidata": "Q2714180",
+  "system": "Xbox",
+  "type": "recomp",
+  "original": {
+    "region": "USA",
+    "serial": "0x4143000E",
+    "sha1": "666619b4b103b41c33f66d07ed4ee9245e2df934"
+  },
+  "project": "BMX XXX Recompiled",
+  "status": "in-progress",
+  "targets": [
+    "Windows",
+    "Linux",
+    "Android"
+  ],
+  "toolchain": "XboxXBERecomp",
+  "approach": "Static recompilation of the retail XBE to C++; XDK 5028 HLE on a Direct3D 12 renderer with XAudio2 on Windows, Vulkan with SDL3 on Linux and Android (arm64-v8a APK)",
+  "maintainers": [
+    {
+      "name": "RaykaFpp (KopexInd)",
+      "link": "https://github.com/RaykaFpp"
+    }
+  ],
+  "links": [
+    {
+      "label": "SDK fork (bmx3x-android)",
+      "url": "https://github.com/RaykaFpp/XboxXBERecomp/tree/bmx3x-android"
+    },
+    {
+      "label": "SDK upstream",
+      "url": "https://github.com/TGP482/XboxXBERecomp"
+    }
+  ],
+  "help": [
+    "Bring-up: the first boot past the intro movies, the title and the menus",
+    "Naming the 5028 XDK functions the seeded signature set cannot match",
+    "The D3D8LTCG render path on the host renderers",
+    "Mapping the HUD and the game's own pad cheat codes"
+  ],
+  "tags": [
+    "xbox",
+    "static-recomp",
+    "xbe",
+    "xdk-5028",
+    "d3d8ltcg",
+    "d3d12",
+    "vulkan",
+    "android"
+  ],
+  "notes": "Android port v1.0.0, package com.rfpp.bmx3x, data folder /storage/emulated/0/BMX3X. The retail USA XBE is verified by SHA-1 against docs/xbe-analysis.md; branding follows docs/branding.md unchanged. SDK source: RaykaFpp/XboxXBERecomp@bmx3x-android (4ffa27140cb17470864759d3849dae11dcb2348d), a fork of TGP482/XboxXBERecomp (MIT). abilliontokens is credited only for the Android runtime patch lineage, not as the source repo."
+}

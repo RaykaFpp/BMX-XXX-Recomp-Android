@@ -1,0 +1,77 @@
+# Hand-proven names for the remaining .text CRT bodies and the XPP/launch code of
+# assets/default.xbe (XDK 5028). Every row was matched against THIS image: sections from the
+# XBE header, lengths from the byte range the retn closes, constants and register/stack shape
+# from sdk/xdk/5028/signatures.toml, and the neighbours/interval from the 5558 sibling port.
+# Merge with tools/merge_symbols.py.
+[symbols]
+
+# _CIacos: 0x14-byte wrapper at 0x123550..0x123563 (retn at 0x123563): sub esp,0Ch / fst [esp] /
+# call 0x127124 (0x16 bytes, exactly the reference _CI callee [0x16]) / call 0x12356D (crt_acos) /
+# add esp,0Ch / retn; ret 0, regs [] as signatures.toml. 70 CALL_NEAR sites in game .text
+# (0x29E24 .. 0xCAF73), so this is a body the game really calls. It sits 0x1D before crt_acos with
+# only the 9-byte C-entry stub 0x123564 (lea edx,[esp+4]; call 0x1270E1) between - the same
+# _CI -> +0x1D -> body interval the 5849 sibling has.
+_CIacos = 0x123550
+
+# crt_acos: 0xAE-byte body 0x12356D..0x12361A (retn at 0x12361A), len == the reference 0xAE;
+# push edx/fstcw prologue, cmp eax,3FF00000h and and ecx,80000000h -> k = [0x3FF00000, 0x80000000]
+# exactly, ret 0 / regs eax exactly. fld1/fadd/fld1/fsub/fmulp/fsqrt/fxch/fpatan is
+# atan2(sqrt((1+x)(1-x)), x); the fxch is what makes this acos rather than asin. Error paths load
+# the string "acos" (0x1EC9F4) and jump to the shared CRT handler 0x12713A/0x127147 (outside the
+# 0xAE body). Callees 0x1270B1 (0x17), 0x1270C8 (0x19) and 0x12705F (0x3C) match three of the
+# reference callee lengths [0x17,0xD,0x2A,0x19,0xD,0x3C]. Only caller: _CIacos. crt_pow 0x123934
+# (len 0x1C5, the exact reference length) is in the same LIBCMT .text cluster.
+crt_acos = 0x12356D
+
+# _CIasin: 0x14-byte wrapper 0x12C234..0x12C247, identical in shape to _CIacos (sub esp,0Ch / fst /
+# call 0x127124 / call 0x12C251 / add esp,0Ch / retn), ret 0 / regs []; 9 game call sites
+# (0x47B02, 0x49557, 0x49EA9, 0x4C16A, 0x625F1, 0x63033, 0x63148, 0x63B95, 0x63DF7). Sits 0x1D
+# before crt_asin after the 9-byte stub 0x12C248 (lea edx,[esp+4]; call 0x1270E1).
+_CIasin = 0x12C234
+
+# crt_asin: 0xAE-byte body 0x12C251..0x12C2FE (retn at 0x12C2FE), same len/prologue/k
+# [0x3FF00000,0x80000000]/ret 0/regs eax as crt_acos, but the fpatan is reached without the fxch
+# and the +/-0 domain case fixes sign with fchs - the 5849 asin shape. Both error exits load the
+# string "asin" (0x221794) and jump to the same shared handler at 0x12713A/0x127147. Only caller:
+# _CIasin. Same LIBCMT cluster (nearest proven body crt_pow 0x123934).
+crt_asin = 0x12C251
+
+# XInputClose: 0xC-byte XPP wrapper 0x1D0E3E..0x1D0E49: mov ecx,[esp+4] / call 0x1D3E76
+# (0x97-byte helper) / retn 4. Len 0xC and ret 4 match signatures.toml XInputClose. It begins
+# exactly at XInputOpen + 0x56 - the zero-gap interval the 5558 sibling shows
+# (XInputOpen 0x2DAC65 + 0x56 = XInputClose 0x2DACBB). Three game .text callers (0x2469C, 0xBB2A4,
+# 0x11092F) interleaved with the XInputOpen/GetState/SetState call sites. The helper is 0x97 vs the
+# reference 0x94 (build delta). The other 0xC/ret-4 XPP wrapper (0x1D065D) is internal: its only
+# caller is inside XPP at 0x1D028B.
+XInputClose = 0x1D0E3E
+
+# XInputOpen: 0x56-byte XPP body 0x1D0DE8..0x1D0E3D ending retn 10h - len 0x56 / ret 16 exact vs
+# signatures.toml. Call cluster in order [0x1D0DBD len 0x2B, sub_11D032 len 0x2E, 0x1D41EB len
+# 0x24E, sub_11D032 len 0x2E] against the reference [0x2B, 0x2E, 0x250, 0x2E]: three lengths exact,
+# the 0x250 helper is 0x24E in this build. Error path pushes 0x57 (ERROR_INVALID_PARAMETER) and
+# returns the device handle at [ebp+var_4]; called from the input-init code at 0x110830, 0x110999,
+# 0x110A32. Ends at 0x1D0E3E where XInputClose begins.
+XInputOpen = 0x1D0DE8
+
+# XLaunchNewImageA: 0x13D-byte .text body 0x120EA2..0x120FDE ending retn 8 (2 args: path,
+# LAUNCH_DATA*), the ret the reference gives. It consults the launch-override table
+# 0x1EA044..0x1EA048, validates a "D:\" prefix (otherwise returns 87), resolves the path with
+# NtOpenSymbolicLinkObject(203)/NtQuerySymbolicLinkObject(215)/NtClose(187) through thunks
+# 0x1D740C/0x1D7408/0x1D7378 and falls back to "\Device\Cdrom0", then calls 0x120E5B (0x47) with
+# the launch block; 0x120E5B calls 0x120D16 (0xE1) which allocates/persists the LaunchDataPage
+# buffer (MmAllocateContiguousMemory 165, MmPersistContiguousMemory 178; the page pointer is the
+# ordinal-164 thunk 0x1D7390), runs the TEB reboot hook (fs:20h -> +250h -> [+14h]) and calls
+# HalReturnToFirmware(2) (ordinal-49 thunk 0x1D7388), then RtlNtStatusToDosError. The title's own
+# call site 0x96433 pushes "D:\default.xbe" (0x1DD6B0) immediately after logging
+# "REBOOT : Performing cold boot...\n" (0x1DD680), and the startup failure path 0x11DBE1 reaches it
+# with a null path (default image) after XapiInitProcess fails. Build note: the 5028 reference has
+# XLaunchNewImageA as 0x42 bytes calling one 0x181-byte helper, so the length does not carry between
+# builds (this build inlines the path check and splits the launcher at 0x120E5B/0x120D16); the
+# semantics, ret 8 and the launch-data/reboot chain are what identify it.
+XLaunchNewImageA = 0x120EA2
+
+# UNRESOLVED
+# No other .text/XPP zero in config/game.toml has a body in this image: crt_atan, crt_cos, crt_log,
+# crt_log10, crt_sin, crt_sqrt, crt_tan are not linked as callable bodies (the x87 sites for them
+# are inlined in game code; the only LIBCMT fpatan bodies are the acos/asin pair above, and the
+# fldln2/fldlg2/fyl2x sequences live inside crt_pow's helper). They stay 0 rather than guessed.

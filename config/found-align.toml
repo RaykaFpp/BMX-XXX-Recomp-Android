@@ -1,0 +1,18 @@
+# align names proven in BMX XXX default.xbe (XDK 5028). Evidence: docs/align-symbols.md
+# Written by tools/align_symbols.py: rerun it instead of editing.
+# Held back from the default merge: 4 of these names have SDK host bodies
+# that still read 5028 render-state numbers or CDevice offsets ("Before merging" in the
+# evidence doc). Name this file to tools/merge_symbols.py once that is resolved.
+staged = true
+
+[symbols]
+D3DDevice_SetPalette                     = 0x196A80
+D3DDevice_SetScreenSpaceOffset           = 0x197190
+D3DDevice_Swap                           = 0x1983B0
+D3DDevice_SetVertexShader                = 0x1992A0
+D3DDevice_SetVertexShaderConstant1       = 0x199400
+D3DDevice_SetVertexShaderConstant4       = 0x199460
+D3DDevice_SetRenderState_Dxt1NoiseEnable = 0x19A690
+D3DDevice_SetRenderState_LogicOp         = 0x19AA60
+D3DDevice_SetRenderState_BackFillMode    = 0x19AAC0
+D3DDevice_SetRenderState_VertexBlend     = 0x19AB60

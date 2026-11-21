@@ -1,0 +1,65 @@
+# build
+/out/
+/build/
+*.zip
+*.apk
+# Exception: the signed installable release is delivered inside the repo.
+!/apk/BMX3X-v1.0.0-arm64-release.apk
+*.pdb
+*.exe
+*.obj
+*.o
+
+# recompiled code, derived from the game
+/generated/
+
+# user's own game files: the disc image and everything extracted from it, plus the
+# 4k movie assets regenerated from them by tools/upscale_movies.py
+/assets/
+/assets/movies_4k/
+*.iso
+
+# downloaded media tools; tools/upscale_movies.py itself stays tracked
+/tools/bin/
+
+# locally installed build toolchain
+/.toolchain/
+
+# Android: Gradle state, local SDK path, and the libmain.so build.sh copies in for
+# packaging. The library is a build product, never committed.
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/bmx3x/build/
+/android/app/src/main/jniLibs/
+/android/bmx3x/src/main/jniLibs/
+/android/local.properties
+/android/.cxx/
+/android/captures/
+
+# Android release signing: the keystore and its passwords never leave this machine.
+/android/keystore/
+/android/keystore.properties
+*.jks
+*.keystore
+
+# runtime files
+settings.toml
+/logs/
+/hdd/
+/CrashDumps/
+
+# Release artifacts: built by release.sh / release.bat, attached to a GitHub
+# release, never committed.
+/BMX3X-linux-x64.tar.zst
+/BMX3X-win64.zip
+/BMX3X.zip
+
+# editors
+.vs/
+.vscode/
+.idea/
+
+# Local temporary folder
+.local
+__pycache__/

@@ -1,0 +1,95 @@
+# DSOUND names for BMX XXX (XDK 5028), each proven two independent ways where possible:
+#  (a) vtable slot identity: our CDirectSoundStream vtable 0x1D7C18 (written by the stream constructor
+#      0x14B18E, instruction-for-instruction identical to the sibling 5558 constructor 0x29048D) holds,
+#      slot by slot, the same methods as the sibling's 0x2F9038, whose entries its config names;
+#  (b) normalized shape match (tools/shape_match.py, sibling DSOUND 0x28B680-0x2B1BF4 vs ours
+#      0x149A00-0x154EA0): the first instructions of our body equal the sibling's named body after
+#      masking addresses, and the match is unique among our decoded functions.
+# Correction: an earlier version named these from the 0x1D7D20 table; that table belongs to a
+# different XMediaObject class (same AddRef/Release/GetInfo/GetStatus/Process/Discontinuity/Flush
+# interface), so those seven names were wrong.
+[symbols]
+
+# (a) slot 0 of 0x1D7C18 = sibling CDirectSoundStream_AddRef 0x28CDBC; (b) 21 instructions identical
+CDirectSoundStream_AddRef = 0x14A2F8
+# (a) slot 1 = sibling 0x28CE03; (b) 24 identical
+CDirectSoundStream_Release = 0x14A33F
+# (a) slot 2 = sibling 0x28CE51; (b) 24 identical
+CDirectSoundStream_GetInfo = 0x14A38D
+# (a) slot 3 = sibling 0x28CF50; (b) 24 identical
+CDirectSoundStream_GetStatus = 0x14A48C
+# (a) slot 4 = sibling 0x28CFA1; (b) 24 identical
+CDirectSoundStream_Process = 0x14A4DD
+# (a) slot 5 = sibling 0x28CEB8; (b) 24 identical
+CDirectSoundStream_Discontinuity = 0x14A3F4
+# (a) slot 6 = sibling 0x28CF05; (b) 22 identical
+CDirectSoundStream_Flush = 0x14A441
+# (b) 24 identical to sibling 0x28D0C2
+CDirectSoundStream_FlushEx = 0x14A5A5
+
+# (b) 9 identical to sibling 0x28BAE1
+IDirectSound_Release = 0x149B80
+# (b) 9 identical to sibling 0x28BB17
+IDirectSoundBuffer_Release = 0x149B96
+# thin wrapper whose shape matches 5 sibling names; only IDirectSound_CreateSoundBuffer's callee (0x290CC7,
+# the buffer constructor) is identical (full body) to ours 0x14B4BC. Run 26 crashed under it, called from
+# game code 0xC7500
+IDirectSound_CreateSoundBuffer = 0x14B573
+# (b) 16 identical to sibling 0x28DD4C, and its inner callee 0x149CA2 is identical (full body) to the
+# sibling's 0x28BF62
+IDirectSound_DownloadEffectsImage = 0x14A896
+# (c) buffer-method thunks (10-12 insns, shape shared by ~5 siblings each): tools/shape_match.py keeps a
+# candidate only when its direct callee is identical full-body to the sibling's (deeper levels break
+# ties), or (DRIFT, SetLoopRegion) callee 0.91 similar with the next candidate 0.39
+IDirectSoundBuffer_SetFilter = 0x14A90D
+IDirectSoundBuffer_SetLoopRegion = 0x14A9C1
+IDirectSoundBuffer_SetFrequency = 0x14ADCE
+# exact 2 levels deep (level-2 body 0x149EC4 == sibling 0x28EBD3); the other 3 names that fit at depth
+# 1 only lose to it. Run 28 crashed under it, called from game code 0xC7EA0
+IDirectSoundBuffer_SetMixBins = 0x14A929
+# depth-1 ties broken by whole call-tree similarity (worst node per level, 6-12 nodes, same tree shape):
+# StopEx 1/1/0.96/0.93 vs PlayEx 1/1/0.92/0.40, and it follows Stop as in the sibling layout
+IDirectSoundBuffer_StopEx = 0x14A99D
+# SetCurrentPosition 1/1/0.95/0.50 vs Pause 1/1/0.29/0.06
+IDirectSoundBuffer_SetCurrentPosition = 0x14A9FD
+# 9-insn thunk -> 4-insn forwarder (5028 takes no lock; 5558 wraps it in the 24-insn lock helper) ->
+# 97-insn core 0x14CCC6 identical to the sibling SynchPlayback core 0x294AE5 except field offsets all
+# shifted by the same +0x238 (0x53C->0x774, 0x84->0x2BC, 0x88->0x2C0). Run 29 crashed inside it, called
+# from 0x16E9BA
+IDirectSound_SynchPlayback = 0x14A8D9
+# (e) CDirectSoundStream lock wrappers (25-26 insns, bodies identical across ~8 sibling names, all ret 8):
+# told apart by the inner callee's full body - 1.00 for the named sibling, every other <= 0.52. Each is
+# reached from the game through a jmp stub (0x14AA19..0x14AA28, 0x14ADEA). The MixBins pair calls the
+# same voice cores as the buffer methods proven above (0x149EC4 SetMixBins, 0x149EE1 SetMixBinVolumes)
+CDirectSoundStream_Pause = 0x14A554
+CDirectSoundStream_SetVolume = 0x14A7A0
+CDirectSoundStream_SetMixBins = 0x14A7F2
+CDirectSoundStream_SetMixBinVolumes = 0x14A844
+# inner 0x14AC50 0.96 vs the sibling's SetFormat inner, next 0.48
+CDirectSoundStream_SetFormat = 0x14AD7C
+IDirectSoundBuffer_SetVolume = 0x14A8F1
+IDirectSoundBuffer_SetMixBinVolumes = 0x14A945
+IDirectSoundBuffer_Play = 0x14A961
+IDirectSoundBuffer_Stop = 0x14A985
+IDirectSoundBuffer_GetStatus = 0x14A9E1
+# (d) thunk shape matches 9 sibling names; its callee 0x14B0A7 equals the sibling SetBufferData body
+# 0x2903C4 except two CDirectSoundBuffer field offsets shifted by 4 (0xB8/0xBC vs 0xBC/0xC0, XDK
+# struct drift 5028->5558); next-best candidate callee is 0.40 similar. Run 27 crashed inside it on
+# the host-created buffer, called from game code 0xC7500
+IDirectSoundBuffer_SetBufferData = 0x14B25D
+# (b) 14 identical to sibling 0x28E214
+DirectSoundDoWork = 0x14AA45
+# (b) 24 identical to sibling 0x2915DA (full body: same calls, same output store, ret 0Ch); run 24 crashed
+# inside its guest audio-hardware init, called from game code 0xC81E0
+DirectSoundCreate = 0x14B73D
+# The sibling's CreateBuffer and CreateStream bodies are identical apart from their inner callee; this
+# image links only one of them (0x14B784, 37 instructions identical). Its callee 0x14B27D is identical
+# (full body) to the sibling CreateStream's callee 0x290D63, not CreateBuffer's 0x290CC7: it is
+# CreateStream, and CreateBuffer is not linked. (0x14B7DB, placed by offset in run 25, is a pool
+# allocator; that misname crashed the run.)
+DirectSoundCreateStream = 0x14B784
+
+# UNRESOLVED (left 0, not guessed): IDirectSound_GetEffectData (0x14A8BD's inner callee does not match
+# the sibling's) and the other names tools/shape_match.py reports as SKIP. (CDirectSoundStream_Pause,
+# once listed here, is placed in (e) below: its lock wrapper 0x14A554 is told apart from GetStatus's
+# identical body by its inner callee 0x14DF74.)

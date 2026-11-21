@@ -1,0 +1,86 @@
+// The Android application module packages a libmain.so built outside Gradle by
+// android/build.sh (CMake + the NDK toolchain + the host xbe_recomp). Keeping the
+// native build out of Gradle means the same CMake project serves Linux, Windows
+// and Android, and a failed native build reports its own error instead of a Gradle one.
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing lives in android/keystore.properties, which points at a keystore
+// outside version control. Without the file (a fresh clone) the release build is
+// simply unsigned instead of failing at configuration time.
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace 'com.rfpp.bmx3x'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.rfpp.bmx3x'
+        minSdk 28
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+
+        // No abiFilters: build.sh writes exactly the ABI it was asked for into
+        // src/main/jniLibs/<abi>, and Gradle packages the folders that exist.
+    }
+
+    sourceSets {
+        main {
+            // SDL's Java glue is shared; it is not part of this game's branding.
+            java.srcDirs = ['src/main/java', '../shared/java']
+            // the bundled Montserrat face and its OFL licence ship in every APK
+            assets.srcDirs = ['src/main/assets', '../shared/assets']
+            // populated by android/build.sh with the freshly built libmain.so
+            jniLibs.srcDirs = ['src/main/jniLibs']
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
+
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
+}
+
+dependencies {
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.0.0 first-run backdrop: a warm safety-orange glow over the panel's dark family, reduced
+     to a cheap vertical gradient so the pre-game screen stays lightweight on a phone. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#2B1608"
+        android:centerColor="#12161D"
+        android:endColor="#0B0D12" />
+</shape>

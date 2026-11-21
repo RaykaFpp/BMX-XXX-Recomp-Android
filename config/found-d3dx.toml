@@ -1,0 +1,30 @@
+# D3DX section (0x12CC80..0x149A00) — nothing to name: the host runtime replaces NOTHING here.
+#
+# `grep -rin d3dx sdk/runtime sdk/xdk src cmake tools` returns zero hits, and `config/game.toml`
+# has no D3DX row in [symbols] (only `code_sections` mentions the section). The XDK HLE surface
+# (sdk/runtime/xdk/*.cpp) covers D3D8, DSOUND, XMV/WMADEC, XAPI/XPP, LIBCMT math and the kernel;
+# every D3DX function therefore runs as its recompiled guest body, exactly like title code, and no
+# name is needed for the linker or for `XDK_REQUIRE`. Emitting names here would only create HLE
+# entries the runtime does not implement.
+#
+# What the section contains (from the shared IDB on out/bmx5028.exe):
+#   * 418 functions / 118,144 bytes of section; IDA code = 105,950 bytes (0x19DDE).
+#   * the remaining ~12,194 bytes are the D3DX8 error-string tables and third-party message tables,
+#     starting at 0x146BC1 ("read error", "1.0.5", libjpeg 6a messages, libpng/zlib messages,
+#     D3DXERR_*/D3DERR_* names at 0x1496F8..0x1499FF); 240 strings in the section.
+#   * clusters: libjpeg 6a ("6a  7-Feb-96", "Copyright (C) 1996, Thomas G. Lane"), libpng, zlib,
+#     the D3DX texture-creation glue, and the x87 matrix/vector math (10 float-heavy functions
+#     > 0x200 bytes, e.g. 0x12ED30, 0x13153F, 0x143A89).
+#   * only 3 functions are called from game .text (15 call sites, all in .text):
+#       - 0x146983 (0x23E bytes, 12 callers) HRESULT -> "D3DERR_*/D3DXERR_*" string formatter,
+#         switch over 0x88760827/0x88760818..0x8876081A/0x8876017C/0x8007000E/0x80004005/0x80004001,
+#         formats through 0x1232DA; D3DXGetErrorString8-style.
+#       - 0x133C16 (0x39C bytes, 0x434-byte frame, callers 0x109084 in sub_108F90 and 0x117A2B in
+#         sub_117A00) texture create/load path; calls D3D library code at 0x1970A0 / 0x197190 /
+#         0x1973B0, i.e. it drives D3DDevice texture calls from the recompiled side.
+#       - 0x13437D (0x28 bytes, 4 stack args, caller 0x108FF3) thin default-argument wrapper that
+#         pushes 14 constants and calls 0x133FB2.
+#   * 53 further xrefs come from .rdata tables (0x1D....) — libjpeg/libpng error-manager and
+#     callback records, not calls.
+#
+# No entries below, by design.

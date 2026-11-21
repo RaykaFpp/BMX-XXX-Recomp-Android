@@ -1,0 +1,980 @@
+{
+  ".text": [
+    {
+      "name": "XLaunchNewImageA",
+      "addr_ref": 1058148,
+      "have": 0
+    },
+    {
+      "name": "XMountUtilityDrive",
+      "addr_ref": 1062319,
+      "have": 1
+    },
+    {
+      "name": "_CIacos",
+      "addr_ref": 2222804,
+      "have": 0
+    },
+    {
+      "name": "crt_acos",
+      "addr_ref": 2222833,
+      "have": 0
+    },
+    {
+      "name": "_CIasin",
+      "addr_ref": 2230364,
+      "have": 0
+    },
+    {
+      "name": "crt_asin",
+      "addr_ref": 2230393,
+      "have": 0
+    },
+    {
+      "name": "crt_pow",
+      "addr_ref": 2230820,
+      "have": 1
+    }
+  ],
+  "D3D": [
+    {
+      "name": "Direct3D_CreateDevice",
+      "addr_ref": 2376640,
+      "have": 0
+    },
+    {
+      "name": "D3D_InternalAddRef",
+      "addr_ref": 2378160,
+      "have": 0
+    },
+    {
+      "name": "D3DResource_IsBusy",
+      "addr_ref": 2378512,
+      "have": 0
+    },
+    {
+      "name": "D3DResource_BlockUntilNotBusy",
+      "addr_ref": 2378736,
+      "have": 0
+    },
+    {
+      "name": "D3D_InternalRelease",
+      "addr_ref": 2379232,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_SetGammaRamp",
+      "addr_ref": 2379456,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetTransform",
+      "addr_ref": 2379744,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetMaterial",
+      "addr_ref": 2380240,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SwitchTexture",
+      "addr_ref": 2380544,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_Release",
+      "addr_ref": 2380656,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_BlockOnFence",
+      "addr_ref": 2380736,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_BlockUntilVerticalBlank",
+      "addr_ref": 2380944,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetFlickerFilter",
+      "addr_ref": 2381344,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetSoftDisplayFilter",
+      "addr_ref": 2381424,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_InsertFence",
+      "addr_ref": 2381712,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_Reset",
+      "addr_ref": 2383760,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderTarget",
+      "addr_ref": 2383936,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_GetBackBuffer2",
+      "addr_ref": 2384864,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_CopyRects",
+      "addr_ref": 2385872,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_GetRenderTarget2",
+      "addr_ref": 2386688,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_GetDepthStencilSurface2",
+      "addr_ref": 2386720,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetViewport",
+      "addr_ref": 2386752,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetLight",
+      "addr_ref": 2387312,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_LightEnable",
+      "addr_ref": 2388016,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetTexture",
+      "addr_ref": 2388416,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_SetPalette",
+      "addr_ref": 2388896,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetIndices",
+      "addr_ref": 2389040,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_FlushVertexCache",
+      "addr_ref": 2389744,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetTile",
+      "addr_ref": 2390560,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetScissors",
+      "addr_ref": 2391104,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_PersistDisplay",
+      "addr_ref": 2392000,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetScreenSpaceOffset",
+      "addr_ref": 2392304,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_Clear",
+      "addr_ref": 2393456,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_Swap",
+      "addr_ref": 2397680,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_PSTextureModes",
+      "addr_ref": 2398384,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_Simple",
+      "addr_ref": 2398432,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderStateNotInline",
+      "addr_ref": 2398480,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_EdgeAntiAlias",
+      "addr_ref": 2399776,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_ShadowFunc",
+      "addr_ref": 2399840,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_FogColor",
+      "addr_ref": 2399904,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_SetRenderState_CullMode",
+      "addr_ref": 2399984,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_SetRenderState_FrontFace",
+      "addr_ref": 2400096,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_NormalizeNormals",
+      "addr_ref": 2400160,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_TextureFactor",
+      "addr_ref": 2400224,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_LineWidth",
+      "addr_ref": 2400320,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_SetRenderState_Dxt1NoiseEnable",
+      "addr_ref": 2400432,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_LogicOp",
+      "addr_ref": 2400688,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_FillMode",
+      "addr_ref": 2400784,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_BackFillMode",
+      "addr_ref": 2400864,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_TwoSidedLighting",
+      "addr_ref": 2400960,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_VertexBlend",
+      "addr_ref": 2401088,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetTextureState_TexCoordIndex",
+      "addr_ref": 2401168,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_SetTextureState_BumpEnv",
+      "addr_ref": 2401440,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetTextureState_BorderColor",
+      "addr_ref": 2401552,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetTextureState_ColorKeyColor",
+      "addr_ref": 2401616,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetTextureStageStateNotInline",
+      "addr_ref": 2401696,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_ZEnable",
+      "addr_ref": 2404032,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_StencilEnable",
+      "addr_ref": 2404176,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_SetRenderState_StencilFail",
+      "addr_ref": 2404320,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_SetRenderState_YuvEnable",
+      "addr_ref": 2404432,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_OcclusionCullEnable",
+      "addr_ref": 2404480,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_StencilCullEnable",
+      "addr_ref": 2404592,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_RopZCmpAlwaysRead",
+      "addr_ref": 2404704,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_RopZRead",
+      "addr_ref": 2404736,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_DoNotCullUncompressed",
+      "addr_ref": 2404768,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_MultiSampleMode",
+      "addr_ref": 2404800,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_MultiSampleRenderTargetMode",
+      "addr_ref": 2404848,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_MultiSampleAntiAlias",
+      "addr_ref": 2404896,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_MultiSampleMask",
+      "addr_ref": 2405024,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetRenderState_SampleAlpha",
+      "addr_ref": 2405104,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_CreateVertexShader",
+      "addr_ref": 2406576,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_SetVertexShaderConstant1",
+      "addr_ref": 2406928,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetVertexShaderConstant1Fast",
+      "addr_ref": 2407024,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetVertexShaderConstant4",
+      "addr_ref": 2407104,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetVertexShaderConstantNotInlineFast",
+      "addr_ref": 2407280,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_SetStreamSource",
+      "addr_ref": 2408080,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_LoadVertexShader",
+      "addr_ref": 2408384,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SelectVertexShader",
+      "addr_ref": 2408592,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetShaderConstantMode",
+      "addr_ref": 2408832,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_DeleteVertexShader",
+      "addr_ref": 2409184,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetVertexShader",
+      "addr_ref": 2409456,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_GetVertexShaderFunction",
+      "addr_ref": 2410608,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_IsFencePending",
+      "addr_ref": 2412560,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_InsertCallback",
+      "addr_ref": 2412592,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_EndPush",
+      "addr_ref": 2412736,
+      "have": 0
+    },
+    {
+      "name": "CDevice_KickOff",
+      "addr_ref": 2412832,
+      "have": 0
+    },
+    {
+      "name": "D3D_SetFence",
+      "addr_ref": 2413120,
+      "have": 0
+    },
+    {
+      "name": "D3D_BlockOnTime",
+      "addr_ref": 2413312,
+      "have": 0
+    },
+    {
+      "name": "D3D_MakeRequestedSpace",
+      "addr_ref": 2413680,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_MakeSpace",
+      "addr_ref": 2414000,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_BeginPush",
+      "addr_ref": 2414016,
+      "have": 0
+    },
+    {
+      "name": "D3D_KickOffAndWaitForIdle",
+      "addr_ref": 2414096,
+      "have": 0
+    },
+    {
+      "name": "D3D_BlockOnResource",
+      "addr_ref": 2414128,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_DrawVerticesUP",
+      "addr_ref": 2415072,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_DrawVertices",
+      "addr_ref": 2415760,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_DrawIndexedVertices",
+      "addr_ref": 2415920,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_Begin",
+      "addr_ref": 2417152,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_End",
+      "addr_ref": 2417216,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_CreatePixelShader",
+      "addr_ref": 2417296,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_DeletePixelShader",
+      "addr_ref": 2417376,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_SetPixelShader",
+      "addr_ref": 2418496,
+      "have": 1
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstant",
+      "addr_ref": 2419008,
+      "have": 0
+    },
+    {
+      "name": "D3D_InitDefaultState",
+      "addr_ref": 2423104,
+      "have": 0
+    },
+    {
+      "name": "Lock2DSurface",
+      "addr_ref": 2428864,
+      "have": 0
+    },
+    {
+      "name": "D3DDevice_EnableOverlay",
+      "addr_ref": 2463488,
+      "have": 0
+    }
+  ],
+  "DSOUND": [
+    {
+      "name": "IDirectSound_Release",
+      "addr_ref": 2669281,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_Unlock",
+      "addr_ref": 2669303,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_Release",
+      "addr_ref": 2669335,
+      "have": 0
+    },
+    {
+      "name": "DirectSoundUseFullHRTF",
+      "addr_ref": 2669417,
+      "have": 0
+    },
+    {
+      "name": "DirectSoundUseLightHRTF",
+      "addr_ref": 2669448,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_AddRef",
+      "addr_ref": 2674108,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_Release",
+      "addr_ref": 2674179,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_GetInfo",
+      "addr_ref": 2674257,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_Discontinuity",
+      "addr_ref": 2674360,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_Flush",
+      "addr_ref": 2674437,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_GetStatus",
+      "addr_ref": 2674512,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_Process",
+      "addr_ref": 2674593,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_Pause",
+      "addr_ref": 2674712,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_FlushEx",
+      "addr_ref": 2674882,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetVolume",
+      "addr_ref": 2677254,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetFilter",
+      "addr_ref": 2677500,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetHeadroom",
+      "addr_ref": 2677582,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetMixBinVolumes",
+      "addr_ref": 2677664,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_GetSpeakerConfig",
+      "addr_ref": 2678064,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_DownloadEffectsImage",
+      "addr_ref": 2678092,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_GetEffectData",
+      "addr_ref": 2678131,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_SetEffectData",
+      "addr_ref": 2678170,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_CommitEffectData",
+      "addr_ref": 2678212,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_EnableHeadphones",
+      "addr_ref": 2678236,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_SetMixBinHeadroom",
+      "addr_ref": 2678264,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_GetOutputLevels",
+      "addr_ref": 2678324,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_SynchPlayback",
+      "addr_ref": 2678356,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetVolume",
+      "addr_ref": 2678490,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetFilter",
+      "addr_ref": 2678602,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetHeadroom",
+      "addr_ref": 2678630,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetMixBinVolumes",
+      "addr_ref": 2678658,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_Play",
+      "addr_ref": 2678686,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_PlayEx",
+      "addr_ref": 2678722,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_Stop",
+      "addr_ref": 2678758,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_StopEx",
+      "addr_ref": 2678782,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_Pause",
+      "addr_ref": 2678818,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetLoopRegion",
+      "addr_ref": 2678882,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_GetStatus",
+      "addr_ref": 2678914,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_GetCurrentPosition",
+      "addr_ref": 2678942,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetCurrentPosition",
+      "addr_ref": 2678974,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_Lock",
+      "addr_ref": 2679002,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundStream_SetEG",
+      "addr_ref": 2679181,
+      "have": 0
+    },
+    {
+      "name": "DirectSoundDoWork",
+      "addr_ref": 2679316,
+      "have": 0
+    },
+    {
+      "name": "XAudioDownloadEffectsImage",
+      "addr_ref": 2679357,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetFrequency",
+      "addr_ref": 2684817,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetMixBins",
+      "addr_ref": 2684981,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetMaxDistance",
+      "addr_ref": 2685432,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetMinDistance",
+      "addr_ref": 2685522,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetPosition",
+      "addr_ref": 2685698,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetVelocity",
+      "addr_ref": 2685805,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetI3DL2Source",
+      "addr_ref": 2686272,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetFrequency",
+      "addr_ref": 2686358,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetOutputBuffer",
+      "addr_ref": 2686386,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetMixBins",
+      "addr_ref": 2686414,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetAllParameters",
+      "addr_ref": 2686442,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetMaxDistance",
+      "addr_ref": 2686595,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetMinDistance",
+      "addr_ref": 2686631,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetPosition",
+      "addr_ref": 2686699,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetVelocity",
+      "addr_ref": 2686752,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetRolloffCurve",
+      "addr_ref": 2686913,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetI3DL2Source",
+      "addr_ref": 2686949,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetPlayRegion",
+      "addr_ref": 2686981,
+      "have": 0
+    },
+    {
+      "name": "CDirectSoundStream_SetFormat",
+      "addr_ref": 2688832,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetFormat",
+      "addr_ref": 2688914,
+      "have": 0
+    },
+    {
+      "name": "IDirectSoundBuffer_SetBufferData",
+      "addr_ref": 2688942,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_CommitDeferredSettings",
+      "addr_ref": 2690223,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_CreateSoundBuffer",
+      "addr_ref": 2691724,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_SetDistanceFactor",
+      "addr_ref": 2691828,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_SetDopplerFactor",
+      "addr_ref": 2691864,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_SetOrientation",
+      "addr_ref": 2691900,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_SetPosition",
+      "addr_ref": 2691974,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_SetRolloffFactor",
+      "addr_ref": 2692027,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_SetVelocity",
+      "addr_ref": 2692063,
+      "have": 0
+    },
+    {
+      "name": "IDirectSound_SetI3DL2Listener",
+      "addr_ref": 2692116,
+      "have": 0
+    },
+    {
+      "name": "DirectSoundCreate",
+      "addr_ref": 2692570,
+      "have": 0
+    },
+    {
+      "name": "DirectSoundCreateBuffer",
+      "addr_ref": 2692641,
+      "have": 0
+    },
+    {
+      "name": "DirectSoundCreateStream",
+      "addr_ref": 2692728,
+      "have": 0
+    }
+  ],
+  "XPP": [
+    {
+      "name": "XInitDevices",
+      "addr_ref": 2990515,
+      "have": 0
+    },
+    {
+      "name": "XInputOpen",
+      "addr_ref": 2993253,
+      "have": 0
+    },
+    {
+      "name": "XInputClose",
+      "addr_ref": 2993339,
+      "have": 0
+    },
+    {
+      "name": "XInputGetState",
+      "addr_ref": 2993823,
+      "have": 1
+    },
+    {
+      "name": "XInputSetState",
+      "addr_ref": 2993938,
+      "have": 1
+    }
+  ]
+}

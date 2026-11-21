@@ -1,0 +1,6 @@
+# XGRPH (XGRAPHCL) and XMV: the host runtime replaces nothing from these libraries.
+# grep over sdk/runtime (all .cpp/.h) finds no XGrph/XGRAPH/XMV reference and no
+# HLE_STDCALL name containing Movie/Video/Xmv — the sections execute as guest code
+# and their output reaches the screen as ordinary guest surfaces/textures.
+# Empty by design; add names here only if a boot trap ever lands inside these sections.
+[symbols]
